@@ -5,90 +5,432 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lim Chey Yong · Resume</title>
 <meta name="description" content="Lim Chey Yong — Senior Frontend Engineer (Angular, NX, AI-driven development)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f6f8; --paper: #fff; --ink: #18212b; --soft: #4b5967; --faint: #7b8794;
-    --line: #e2e6ea; --accent: #0a6b9a; --accent-soft: #e4f0f6;
-    --sans: system-ui, -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+    --bg: #f6f8fb; --paper: #ffffff; --ink: #0f172a; --soft: #475569; --faint: #64748b;
+    --line: #e2e8f0; --primary: #1e3a5f; --accent: #2563eb; --accent-soft: #e8efff;
+    --g0: #2563eb; --g1: #0d9488; --g2: #c2410c; --g3: #7c3aed; --g4: #be185d;
+    --wire: rgba(30, 58, 95, .14);
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+    --sans: 'Inter', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0d151c; --paper: #141e27; --ink: #e6edf2; --soft: #a5b4c0; --faint: #7d8d99;
-            --line: #26333e; --accent: #4bb3e2; --accent-soft: #12303e; }
+    :root:not([data-theme="light"]) {
+      --bg: #0b1220; --paper: #111a2b; --ink: #e8eef6; --soft: #a8b5c6; --faint: #8593a6;
+      --line: #22304a; --primary: #9cc3f5; --accent: #6ea8ff; --accent-soft: #16264a;
+      --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6;
+      --wire: rgba(156, 195, 245, .16);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
   }
+  :root[data-theme="dark"] {
+    --bg: #0b1220; --paper: #111a2b; --ink: #e8eef6; --soft: #a8b5c6; --faint: #8593a6;
+    --line: #22304a; --primary: #9cc3f5; --accent: #6ea8ff; --accent-soft: #16264a;
+    --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6;
+    --wire: rgba(156, 195, 245, .16);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  .bar { max-width: 860px; margin: 0 auto; padding: 16px 16px 0; display: flex; justify-content: flex-end; gap: 8px; }
-  .bar button { font: 13px var(--sans); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
-                background: var(--paper); color: var(--soft); cursor: pointer; }
-  .bar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  main { max-width: 860px; margin: 12px auto 48px; padding: 48px 56px; background: var(--paper);
-         border: 1px solid var(--line); border-radius: 12px; }
-  h1 { font-size: 34px; line-height: 1.15; margin: 0; letter-spacing: -.02em; }
-  h1 + p { margin: 6px 0 0; font-size: 17px; }
-  main h1 + p strong { display: inline; margin: 0; color: var(--accent); font-size: 17px; }
-  h1 + p + p { margin: 10px 0 0; color: var(--faint); font-size: 13.5px; }
-  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
-       margin: 36px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-soft); }
-  h3 { font-size: 17px; margin: 26px 0 2px; }
-  h3 + p { margin: 0 0 10px; color: var(--faint); font-size: 13.5px; }
-  p { margin: 8px 0; }
-  p strong:only-child { display: block; margin-top: 16px; color: var(--ink); font-size: 14.5px; }
-  ul { margin: 6px 0 10px; padding-left: 20px; }
-  li { margin: 4px 0; color: var(--soft); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans);
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+
+  /* top bar */
+  header.bar { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(12px);
+               -webkit-backdrop-filter: saturate(1.4) blur(12px);
+               background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent;
+               transition: border-color .2s; }
+  header.bar.scrolled { border-bottom-color: var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font: 600 14px var(--mono); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .actions { display: flex; gap: 6px; }
+  .actions button { font: 500 13px var(--sans); min-height: 36px; padding: 0 14px; border-radius: 8px;
+                    border: 1px solid var(--line); background: var(--paper); color: var(--soft); cursor: pointer;
+                    transition: color .2s, border-color .2s, background .2s; }
+  .actions button:hover { color: var(--ink); border-color: var(--faint); }
+  .actions button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+  /* hero */
+  .hero > *, section.s > * { min-width: 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; padding: 56px 0 24px; }
+  .eyebrow { font: 500 13px var(--mono); color: var(--accent); letter-spacing: .04em; margin: 0 0 14px;
+             display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+  h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 0; font-weight: 800; }
+  h1 .alt { display: block; font-size: .42em; font-weight: 500; color: var(--faint); letter-spacing: -.01em; margin-top: 10px; }
+  .summary { color: var(--soft); font-size: 17px; margin: 22px 0 26px; max-width: 58ch; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .contacts li { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft);
+                 background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+  .contacts a { color: var(--ink); text-decoration: none; }
+  .contacts a:hover { color: var(--accent); }
+  .contacts svg { width: 15px; height: 15px; stroke: var(--accent); flex: none; }
+
+  /* skill globe */
+  .globe { position: relative; }
+  .globe svg.g { width: 100%; height: auto; display: block; cursor: grab; touch-action: none; }
+  .globe svg.g:active { cursor: grabbing; }
+  .globe text { font-family: var(--sans); font-weight: 500; paint-order: stroke; stroke: var(--bg); stroke-width: 3px;
+                stroke-linejoin: round; pointer-events: none; }
+  .globe .wire { fill: none; stroke: var(--wire); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; padding: 0; list-style: none; }
+  .legend button { font: 12px var(--sans); color: var(--soft); background: none; border: 1px solid transparent;
+                   border-radius: 999px; padding: 4px 10px; min-height: 30px; cursor: pointer; display: inline-flex;
+                   align-items: center; gap: 6px; transition: border-color .2s, color .2s; }
+  .legend button:hover, .legend button[aria-pressed="true"] { border-color: var(--line); color: var(--ink); background: var(--paper); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .hint { text-align: center; font: 11.5px var(--mono); color: var(--faint); margin: 6px 0 0; }
+
+  /* metrics */
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0 8px; }
+  .metric { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px;
+            box-shadow: var(--shadow); transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .metric b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.03em; color: var(--primary);
+              font-variant-numeric: tabular-nums; transform: translateZ(24px); }
+  .metric span { display: block; font-size: 13.5px; color: var(--faint); margin-top: 2px; line-height: 1.45; transform: translateZ(12px); }
+
+  /* sections */
+  section.s { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; padding: 56px 0; border-top: 1px solid var(--line); }
+  section.s:first-of-type { border-top: none; }
+  .s-head { position: sticky; top: 84px; align-self: start; }
+  .s-head .n { font: 500 12px var(--mono); color: var(--accent); }
+  .s-head h2 { font-size: 22px; letter-spacing: -.02em; margin: 4px 0 0; line-height: 1.25; }
+  .s-body > :first-child { margin-top: 0; }
+
+  .job { position: relative; padding: 0 0 8px 28px; margin-bottom: 36px; }
+  .job::before { content: ''; position: absolute; left: 4px; top: 12px; bottom: -28px; width: 1px; background: var(--line); }
+  .job:last-child::before { bottom: 0; }
+  .job::after { content: ''; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%;
+                background: var(--paper); border: 2px solid var(--accent); }
+  .job h3 { font-size: 20px; margin: 0; letter-spacing: -.015em; line-height: 1.35; }
+  .job h3 .co { color: var(--accent); font-weight: 600; }
+  .job .meta { font: 12.5px/1.6 var(--mono); color: var(--faint); margin: 6px 0 14px; }
+  .sub { font-weight: 600; color: var(--ink); margin: 22px 0 6px; font-size: 15px; }
+  .sub strong { font-weight: 600; }
+  .sub .tag { font: 12px var(--mono); color: var(--faint); font-weight: 400; }
+  ul { margin: 6px 0 10px; padding-left: 18px; }
+  li { margin: 6px 0; color: var(--soft); }
   li::marker { color: var(--accent); }
-  strong { color: var(--ink); }
-  a { color: var(--accent); }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--faint); font-weight: 600; font-size: 12px; letter-spacing: .06em; border-top: none; }
-  td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
-  td { color: var(--soft); }
-  .err { color: var(--faint); }
-  @media (max-width: 640px) {
-    main { padding: 28px 18px; border-radius: 0; border-inline: none; margin-top: 8px; }
-    h1 { font-size: 28px; }
-    td:first-child { white-space: normal; }
+  li strong, p strong { color: var(--ink); }
+  .s-body p { color: var(--soft); }
+  .s-body p.sub { color: var(--ink); }
+  .plain h3, .plain p:first-child { color: var(--ink); }
+
+  .skills { display: grid; gap: 22px; }
+  .skills h3 { font-size: 13px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13.5px; color: var(--soft); background: var(--paper); border: 1px solid var(--line);
+          border-radius: 8px; padding: 4px 10px; }
+
+  footer { padding: 32px 0 48px; color: var(--faint); font: 12px var(--mono); text-align: center; }
+  .err { color: var(--faint); padding: 80px 0; text-align: center; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .metric { transition: none; }
   }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 36px; }
+    .globe { max-width: 420px; margin: 0 auto; width: 100%; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    section.s { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 40px 0; }
+    .s-head { position: static; }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding: 0 16px; }
+    .metric b { font-size: 26px; }
+    .job { padding-left: 22px; }
+  }
+
   @media print {
-    @page { margin: 14mm; }
-    :root { --bg: #fff; --paper: #fff; --ink: #000; --soft: #222; --faint: #555; --line: #ddd; --accent: #0a5a82; --accent-soft: #dbe9f1; }
-    body { font-size: 12.5px; }
-    .bar { display: none; }
-    main { margin: 0; padding: 0; border: none; max-width: none; }
-    h2 { margin-top: 22px; }
-    h3, li, tr { break-inside: avoid; }
+    @page { margin: 13mm; }
+    :root { --bg: #fff; --paper: #fff; --ink: #000; --soft: #222; --faint: #555; --line: #ddd; --accent: #1d4ed8; --primary: #1e3a5f; }
+    body { font-size: 11.5px; }
+    header.bar, .globe, footer { display: none !important; }
+    .hero { grid-template-columns: 1fr; padding: 0; }
+    h1 { font-size: 30px; }
+    .summary { font-size: 12.5px; margin: 10px 0 12px; max-width: none; }
+    .contacts li { border: none; padding: 0 10px 0 0; }
+    .metrics { margin: 14px 0 0; gap: 8px; }
+    .metric { box-shadow: none; padding: 10px; transform: none !important; }
+    .metric b { font-size: 20px; }
+    section.s { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+    .s-head { position: static; }
+    .reveal { opacity: 1; transform: none; }
+    .job, .sub, li { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Language">
-  <button data-lang="en">English</button>
-  <button data-lang="zh">中文</button>
-  <button id="print">PDF</button>
-</nav>
-<main id="cv" aria-live="polite"></main>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">lim<span>.</span>cheyyong</a>
+    <nav class="actions" aria-label="Language and export">
+      <button data-lang="en">EN</button>
+      <button data-lang="zh">中文</button>
+      <button id="print" data-i18n="pdf">PDF</button>
+    </nav>
+  </div>
+</header>
+<main id="top" class="wrap" aria-live="polite"></main>
+<footer class="wrap" id="foot"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
-  // ponytail: the .md files are the single source of truth; this page only renders them
+  // The .md files stay the single source of truth; this page parses them into a richer layout.
   const SRC = { en: 'resume.md', zh: 'resume.zh-TW.md' };
-  const cv = document.getElementById('cv');
+  const T = {
+    en: { hint: 'drag to rotate · tech stack', pdf: 'PDF', foot: 'Rendered from resume.md',
+          metrics: [['11,000', 'unit tests written (Vitest)'], ['95%', 'statement coverage across 3 products'],
+                    ['130', 'pages built on the design system'], ['30+', 'Claude Code skills for the team']] },
+    zh: { hint: '拖曳旋轉 · 技術棧', pdf: 'PDF', foot: '由 resume.zh-TW.md 產生',
+          metrics: [['11,000', '支 unit test（Vitest）'], ['95%', '3 個產品的 statement coverage'],
+                    ['130', '頁 design system 系統'], ['30+', '個 Claude Code skill']] }
+  };
+  const ICON = {
+    mail: '<path d="M4 4h16v16H4z" opacity="0"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+    check: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/>'
+  };
+  const svgIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const main = document.getElementById('top');
   const btns = document.querySelectorAll('[data-lang]');
+  let stopGlobe = () => {};
+
+  function parse(md) {
+    const doc = document.createElement('div');
+    doc.innerHTML = marked.parse(md);
+    const kids = [...doc.children];
+    const out = { name: '', title: '', contact: [], summary: '', sections: [] };
+    let cur = null, intro = 0;
+    for (const el of kids) {
+      if (el.tagName === 'H1') { out.name = el.textContent; continue; }
+      if (el.tagName === 'H2') { cur = { title: el.textContent, nodes: [] }; out.sections.push(cur); continue; }
+      if (!cur) { if (intro++ === 0) out.title = el.textContent; else out.contact = el.textContent.split(' · '); continue; }
+      cur.nodes.push(el);
+    }
+    // first section is the summary → goes to the hero
+    const sum = out.sections.shift();
+    out.summary = sum ? sum.nodes.map(n => n.innerHTML).join(' ') : '';
+    return out;
+  }
+
+  function skillGroups(sec) {
+    const table = sec.nodes.find(n => n.tagName === 'TABLE');
+    if (!table) return [];
+    return [...table.querySelectorAll('tbody tr')].map(tr => {
+      const [a, b] = tr.querySelectorAll('td');
+      return { area: a.textContent.trim(), items: b.textContent.split(/[,、](?![^()（）]*[)）])/).map(s => s.trim()).filter(Boolean) };
+    });
+  }
+
+  function contactHTML(parts) {
+    let placed = false;
+    return parts.map(p => {
+      p = p.trim();
+      if (p.includes('@')) return `<li>${svgIcon('mail')}<a href="mailto:${esc(p)}">${esc(p)}</a></li>`;
+      if (/^\+?\d[\d\s-]+$/.test(p)) return `<li>${svgIcon('phone')}<a href="tel:${p.replace(/\s/g, '')}">${esc(p)}</a></li>`;
+      if (!placed) { placed = true; return `<li>${svgIcon('pin')}${esc(p)}</li>`; }
+      return `<li>${svgIcon('check')}${esc(p)}</li>`;
+    }).join('');
+  }
+
+  function sectionHTML(sec, i, groups) {
+    const num = String(i + 1).padStart(2, '0');
+    let body = '';
+    if (groups) {
+      body = `<div class="skills">${groups.map((g, gi) => `
+        <div><h3><span class="dot" style="background:var(--g${gi % 5})"></span>${esc(g.area)}</h3>
+        <div class="chips">${g.items.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>`;
+    } else if (sec.nodes.some(n => n.tagName === 'H3')) {
+      // experience: group each h3 with following nodes into a timeline item
+      let html = '', open = false;
+      for (const n of sec.nodes) {
+        if (n.tagName === 'H3') {
+          if (open) html += '</article>';
+          const [role, co] = n.textContent.split(' — ');
+          html += `<article class="job reveal"><h3>${esc(role)}${co ? ` <span class="co">· ${esc(co)}</span>` : ''}</h3>`;
+          open = true; n._meta = true; continue;
+        }
+        if (n.tagName === 'P' && open && html.endsWith('</h3>')) { html += `<p class="meta">${n.innerHTML}</p>`; continue; }
+        if (n.tagName === 'P' && n.firstElementChild?.tagName === 'STRONG' && n.firstChild === n.firstElementChild) {
+          const s = n.firstElementChild.outerHTML, rest = n.innerHTML.slice(s.length).replace(/^\s*·\s*/, '');
+          html += `<p class="sub">${s}${rest ? ` <span class="tag">· ${rest}</span>` : ''}</p>`; continue;
+        }
+        html += n.outerHTML;
+      }
+      if (open) html += '</article>';
+      body = html;
+    } else {
+      body = `<div class="plain">${sec.nodes.map(n => n.outerHTML).join('')}</div>`;
+    }
+    return `<section class="s"><div class="s-head reveal"><div class="n">${num}</div><h2>${esc(sec.title)}</h2></div>
+            <div class="s-body${groups ? ' reveal' : ''}">${body}</div></section>`;
+  }
+
+  /* ── D3 3D skill globe ─────────────────────────────────────────── */
+  function globe(host, groups, hint) {
+    const W = 480, R = 140, F = 3.2;
+    const nodes = [];
+    groups.forEach((g, gi) => g.items.forEach(t => nodes.push({ t: t.replace(/\s*[（(].*?[)）]/g, ''), g: gi })));
+    const N = nodes.length, golden = Math.PI * (3 - Math.sqrt(5));
+    nodes.forEach((n, i) => {
+      const y = 1 - (i + .5) * 2 / N, r = Math.sqrt(1 - y * y), th = i * golden;
+      Object.assign(n, { x0: Math.cos(th) * r, y0: y, z0: Math.sin(th) * r });
+    });
+    // three great circles as a wireframe cue
+    const rings = [0, Math.PI / 3, -Math.PI / 3].map(tilt => d3.range(0, 2 * Math.PI + .01, Math.PI / 48)
+      .map(a => [Math.cos(a), Math.sin(a) * Math.sin(tilt), Math.sin(a) * Math.cos(tilt)]));
+    rings.push(d3.range(0, 2 * Math.PI + .01, Math.PI / 48).map(a => [Math.cos(a), 0, Math.sin(a)]));
+
+    const wrap = d3.select(host).html('');
+    const svg = wrap.append('svg').attr('class', 'g').attr("viewBox", `${-W / 2} -195 ${W} 390`)
+      .attr('role', 'img').attr('aria-label', groups.map(g => g.area + ': ' + g.items.join(', ')).join('; '));
+    const ringSel = svg.append('g').selectAll('path').data(rings).join('path').attr('class', 'wire');
+    const nodeSel = svg.append('g').selectAll('g').data(nodes).join('g');
+    nodeSel.append('circle').attr('r', 4).style('fill', d => `var(--g${d.g % 5})`);
+    nodeSel.append('text').attr('x', 8).attr('dy', '.35em').style('fill', 'var(--ink)').text(d => d.t);
+
+    const legend = wrap.append('ul').attr('class', 'legend');
+    let focus = -1;
+    legend.selectAll('li').data(groups).join('li').append('button')
+      .attr('aria-pressed', 'false')
+      .html((d, i) => `<span class="dot" style="background:var(--g${i % 5})"></span>${esc(d.area)}`)
+      .on('click', function (e, d) {
+        const i = groups.indexOf(d); focus = focus === i ? -1 : i;
+        legend.selectAll('button').attr('aria-pressed', (_, j) => j === focus);
+        draw();
+      });
+    wrap.append('p').attr('class', 'hint').text(hint);
+
+    let yaw = .6, pitch = -.25, vy = reduced ? 0 : .0025, dragging = false;
+    const line = d3.line();
+    function rot([x, y, z]) {
+      const x1 = x * Math.cos(yaw) + z * Math.sin(yaw), z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+      return [x1, y * Math.cos(pitch) - z1 * Math.sin(pitch), y * Math.sin(pitch) + z1 * Math.cos(pitch)];
+    }
+    const proj = ([x, y, z]) => { const s = F / (F - z); return [x * R * s, -y * R * s, s]; };
+    function draw() {
+      ringSel.attr('d', d => line(d.map(p => proj(rot(p)))));
+      nodes.forEach(n => { const [x, y, z] = rot([n.x0, n.y0, n.z0]); const [px, py, s] = proj([x, y, z]); Object.assign(n, { px, py, s, z }); });
+      nodeSel.sort((a, b) => a.z - b.z)
+        .attr('transform', d => `translate(${d.px},${d.py}) scale(${d.s})`)
+        .attr('opacity', d => {
+          const depth = (d.z + 1) / 2, dim = focus >= 0 && d.g !== focus;
+          return dim ? .08 + depth * .1 : .18 + depth * .82;
+        });
+      // greedy label placement: nearest first, drop any label that would overlap one already shown
+      const kept = [], show = new Set();
+      [...nodes].sort((a, b) => b.z - a.z).forEach(d => {
+        if (focus >= 0 ? d.g !== focus : d.z < .1) return;
+        const w = d.t.length * 6.6 * d.s + 10, h = 15 * d.s, x = d.px + 6, y = d.py - h / 2;
+        if (kept.some(k => x < k.x + k.w && k.x < x + w && y < k.y + k.h && k.y < y + h)) return;
+        kept.push({ x, y, w, h }); show.add(d);
+      });
+      nodeSel.select('text')
+        .style('font-size', d => (focus === d.g ? 13 : 12) + 'px')
+        .attr('opacity', d => show.has(d) ? Math.min(1, d.z + .7) : 0);
+      nodeSel.select('circle').attr('r', d => focus === d.g ? 5 : 3.6);
+    }
+    svg.call(d3.drag()
+      .on('start', () => { dragging = true; })
+      .on('drag', e => { yaw += e.dx * .008; pitch = Math.max(-1.2, Math.min(1.2, pitch - e.dy * .008)); draw(); })
+      .on('end', () => { dragging = false; }));
+    draw();
+    let visible = true;
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; });
+    io.observe(host);
+    const timer = d3.timer(() => { if (!dragging && visible && vy) { yaw += vy; draw(); } });
+    return () => { timer.stop(); io.disconnect(); };
+  }
+
+  function tilt(el) {
+    if (reduced || !matchMedia('(hover: hover)').matches) return;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+
+  function countUp(el) {
+    const txt = el.textContent, m = txt.match(/[\d,]+/);
+    if (!m || reduced) return;
+    const target = +m[0].replace(/,/g, ''), fmt = d3.format(m[0].includes(',') ? ',' : 'd');
+    d3.select(el).transition().duration(1200).ease(d3.easeCubicOut)
+      .tween('n', () => t => { el.textContent = txt.replace(m[0], fmt(Math.round(target * t))); });
+  }
+
   async function show(lang) {
+    const t = T[lang];
     try {
       const res = await fetch(SRC[lang]);
       if (!res.ok) throw new Error(res.status);
-      cv.innerHTML = marked.parse(await res.text());
+      const cv = parse(await res.text());
+      const [first, ...rest] = cv.name.split(' ');
+      const isZh = lang === 'zh';
+      const skillSec = cv.sections.find(s => s.nodes.some(n => n.tagName === 'TABLE'));
+      const groups = skillSec ? skillGroups(skillSec) : [];
+      stopGlobe();
+      main.innerHTML = `
+        <div class="hero">
+          <div class="reveal">
+            <p class="eyebrow">${esc(cv.title)}</p>
+            <h1>${isZh ? `${esc(first)}<span class="alt">${esc(rest.join(' '))}</span>` : `${esc(cv.name.replace(/\s*\(.*\)/, ''))}<span class="alt">${esc((cv.name.match(/\((.*)\)/) || [])[1] || '')}</span>`}</h1>
+            <p class="summary">${cv.summary}</p>
+            <ul class="contacts">${contactHTML(cv.contact)}</ul>
+          </div>
+          <div class="globe" id="globe"></div>
+        </div>
+        <div class="metrics">${t.metrics.map(([v, l]) => `<div class="metric reveal"><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>
+        ${cv.sections.map((s, i) => sectionHTML(s, i, s === skillSec ? groups : null)).join('')}`;
+      document.getElementById('foot').textContent = `© ${new Date().getFullYear()} ${cv.name} · ${t.foot}`;
+      if (groups.length) stopGlobe = globe(document.getElementById('globe'), groups, t.hint);
+      main.querySelectorAll('.metric').forEach(tilt);
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in'); io.unobserve(e.target);
+        const b = e.target.querySelector('.metric > b'); if (b) countUp(b);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      main.querySelectorAll('.reveal').forEach(el => reduced ? el.classList.add('in') : io.observe(el));
     } catch (e) {
-      cv.innerHTML = '<p class="err">Could not load the resume (' + e.message + ').</p>';
+      main.innerHTML = `<p class="err">Could not load the resume (${esc(e.message)}).</p>`;
     }
     document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
     document.title = lang === 'zh' ? '林則勇 · 履歷' : 'Lim Chey Yong · Resume';
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     history.replaceState(null, '', lang === 'zh' ? '#zh' : '#en');
   }
+
   btns.forEach(b => b.onclick = () => show(b.dataset.lang));
-  document.getElementById('print').onclick = () => print();
+  document.getElementById('print').onclick = () => {
+    main.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    print();
+  };
+  const bar = document.querySelector('header.bar');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
   show(location.hash === '#zh' || (!location.hash && navigator.language.startsWith('zh')) ? 'zh' : 'en');
 </script>
 </body>
