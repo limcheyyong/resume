@@ -47,7 +47,8 @@ Mar 2023 – Present · Promoted to Senior after year 1 · Angular, NX monorepo,
 
 - Delivered front end for the router platform roadmap every quarter (102 tickets in 2026) plus customer variants for global industrial clients; shipped 17 of 21 projects in 2025.
 - Fixed 93 QA bugs and supported 158 issues on another product in 2026 alongside roadmap work.
-- Built a WebGL network topology with Pixi.js (with tree-layout generation) shared by two products; upgraded an app from Angular 12 to 15.
+- Built a network topology tool with Pixi.js (WebGL) and automatic tree layout, letting company products quickly visualise how network devices are connected; adopted by two products.
+- Upgraded an app from Angular 12 to 15.
 
 ### Web Development Engineer — Duotify Inc.
 
