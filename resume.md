@@ -93,8 +93,8 @@ Mar 2020 – Mar 2021 · Project-based software company · Financial and governm
 
 | Area | Technologies |
 | --- | --- |
-| Front end | Angular, TypeScript, RxJS, NgRx (Store, SignalStore), NX, Angular Material, Tailwind, AG Grid, Pixi.js, Electron, React, Flutter |
+| Front end | Angular, TypeScript, RxJS, NgRx (Store, SignalStore), NX, Angular Material, Tailwind, Pixi.js, Flutter |
 | Back end | Spring Boot, Spring MVC, MyBatis, MySQL, DB2 |
-| Tools | Git, GitLab CI, Docker, Playwright, Vitest, Stryker, OpenAPI, Phrase, Black Duck, i-net Clear Reports, PowerBuilder (legacy migration) |
-| Project management | Jira, Confluence, Azure DevOps, Microsoft Teams |
-| Engineering practices | Monorepo, CI, design systems, DDD, unit, e2e and mutation testing, RESTful API design, AI-assisted development (Claude Code) |
+| Tools | Git, GitLab CI, Playwright, Vitest, OpenAPI, Phrase, Black Duck, i-net Clear Reports, PowerBuilder (legacy migration) |
+| Project management | Jira, Confluence, Azure DevOps |
+| Engineering practices | Monorepo, CI, design systems, DDD, unit, e2e and mutation testing, RESTful API design, AI-assisted development |

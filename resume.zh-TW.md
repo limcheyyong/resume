@@ -93,8 +93,8 @@ limcheyyong68777@gmail.com · +886 903 339 475 · 台灣 · 持有台灣永久�
 
 | 領域 | 技術 |
 | --- | --- |
-| 前端 | Angular、TypeScript、RxJS、NgRx（Store、SignalStore）、NX、Angular Material、Tailwind、AG Grid、Pixi.js、Electron、React、Flutter |
+| 前端 | Angular、TypeScript、RxJS、NgRx（Store、SignalStore）、NX、Angular Material、Tailwind、Pixi.js、Flutter |
 | 後端 | Spring Boot、Spring MVC、MyBatis、MySQL、DB2 |
-| 工具 | Git、GitLab CI、Docker、Playwright、Vitest、Stryker、OpenAPI、Phrase、Black Duck、i-net Clear Reports、PowerBuilder（舊系統遷移） |
-| 專案管理 | Jira、Confluence、Azure DevOps、Microsoft Teams |
-| 工程實踐 | Monorepo、CI、Design System、DDD、unit／e2e／mutation testing、RESTful API 設計、AI 輔助開發（Claude Code） |
+| 工具 | Git、GitLab CI、Playwright、Vitest、OpenAPI、Phrase、Black Duck、i-net Clear Reports、PowerBuilder（舊系統遷移） |
+| 專案管理 | Jira、Confluence、Azure DevOps |
+| 工程實踐 | Monorepo、CI、Design System、DDD、unit／e2e／mutation testing、RESTful API 設計、AI 輔助開發 |
