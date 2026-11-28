@@ -93,14 +93,6 @@
   .legend button:hover, .legend button[aria-pressed="true"] { border-color: var(--line); color: var(--ink); background: var(--paper); }
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 
-  /* metrics */
-  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0 8px; }
-  .metric { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 18px;
-            box-shadow: var(--shadow); transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-  .metric b { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.03em; color: var(--primary);
-              font-variant-numeric: tabular-nums; transform: translateZ(24px); }
-  .metric span { display: block; font-size: 13.5px; color: var(--faint); margin-top: 2px; line-height: 1.45; transform: translateZ(12px); }
-
   /* sections */
   section.s { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; padding: 56px 0; border-top: 1px solid var(--line); }
   section.s:first-of-type { border-top: none; }
@@ -143,19 +135,16 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .metric { transition: none; }
   }
 
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 36px; }
     .globe { max-width: 420px; margin: 0 auto; width: 100%; }
-    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     section.s { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 40px 0; }
     .s-head { position: static; }
   }
   @media (max-width: 480px) {
     .wrap { padding: 0 16px; }
-    .metric b { font-size: 26px; }
     .job { padding-left: 22px; }
   }
 
@@ -168,9 +157,6 @@
     h1 { font-size: 30px; }
     .summary { font-size: 12.5px; margin: 10px 0 12px; max-width: none; }
     .contacts li { border: none; padding: 0 10px 0 0; }
-    .metrics { margin: 14px 0 0; gap: 8px; }
-    .metric { box-shadow: none; padding: 10px; transform: none !important; }
-    .metric b { font-size: 20px; }
     section.s { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
     .s-head { position: static; }
     .reveal { opacity: 1; transform: none; }
@@ -198,12 +184,8 @@
   // The .md files stay the single source of truth; this page parses them into a richer layout.
   const SRC = { en: 'resume.md', zh: 'resume.zh-TW.md' };
   const T = {
-    en: { hint: 'drag to rotate · tech stack', pdf: 'PDF', foot: 'Rendered from resume.md',
-          metrics: [['11,000', 'unit tests written (Vitest)'], ['95%', 'statement coverage across 3 products'],
-                    ['130', 'pages built on the design system'], ['30+', 'Claude Code skills for the team']] },
-    zh: { hint: '拖曳旋轉 · 技術棧', pdf: 'PDF', foot: '由 resume.zh-TW.md 產生',
-          metrics: [['11,000', '支 unit test（Vitest）'], ['95%', '3 個產品的 statement coverage'],
-                    ['130', '頁 design system 系統'], ['30+', '個 Claude Code skill']] }
+    en: { hint: 'drag to rotate · tech stack', pdf: 'PDF', foot: 'Rendered from resume.md' },
+    zh: { hint: '拖曳旋轉 · 技術棧', pdf: 'PDF', foot: '由 resume.zh-TW.md 產生' }
   };
   const ICON = {
     mail: '<path d="M4 4h16v16H4z" opacity="0"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
@@ -364,23 +346,6 @@
     return () => { timer.stop(); io.disconnect(); };
   }
 
-  function tilt(el) {
-    if (reduced || !matchMedia('(hover: hover)').matches) return;
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  }
-
-  function countUp(el) {
-    const txt = el.textContent, m = txt.match(/[\d,]+/);
-    if (!m || reduced) return;
-    const target = +m[0].replace(/,/g, ''), fmt = d3.format(m[0].includes(',') ? ',' : 'd');
-    d3.select(el).transition().duration(1200).ease(d3.easeCubicOut)
-      .tween('n', () => t => { el.textContent = txt.replace(m[0], fmt(Math.round(target * t))); });
-  }
-
   async function show(lang) {
     const t = T[lang];
     try {
@@ -402,15 +367,12 @@
           </div>
           <div class="globe" id="globe"></div>
         </div>
-        <div class="metrics">${t.metrics.map(([v, l]) => `<div class="metric reveal"><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>
         ${cv.sections.map((s, i) => sectionHTML(s, i, s === skillSec ? groups : null)).join('')}`;
       document.getElementById('foot').textContent = `© ${new Date().getFullYear()} ${cv.name} · ${t.foot}`;
       if (groups.length) stopGlobe = globe(document.getElementById('globe'), groups, t.hint);
-      main.querySelectorAll('.metric').forEach(tilt);
       const io = new IntersectionObserver(es => es.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.classList.add('in'); io.unobserve(e.target);
-        const b = e.target.querySelector('.metric > b'); if (b) countUp(b);
       }), { rootMargin: '0px 0px -8% 0px' });
       main.querySelectorAll('.reveal').forEach(el => reduced ? el.classList.add('in') : io.observe(el));
     } catch (e) {
