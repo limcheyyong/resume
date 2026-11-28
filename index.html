@@ -92,7 +92,6 @@
                    align-items: center; gap: 6px; transition: border-color .2s, color .2s; }
   .legend button:hover, .legend button[aria-pressed="true"] { border-color: var(--line); color: var(--ink); background: var(--paper); }
   .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .hint { text-align: center; font: 11.5px var(--mono); color: var(--faint); margin: 6px 0 0; }
 
   /* metrics */
   .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 28px 0 8px; }
@@ -323,7 +322,6 @@
         legend.selectAll('button').attr('aria-pressed', (_, j) => j === focus);
         draw();
       });
-    wrap.append('p').attr('class', 'hint').text(hint);
 
     let yaw = .6, pitch = -.25, vy = reduced ? 0 : .0025, dragging = false;
     const line = d3.line();
