@@ -18,7 +18,7 @@ limcheyyong68777@gmail.com · +886 903 339 475 · 台灣 · 持有台灣永久�
 
 - 設計 Claude Code migration 流程，3 個月完成功能遷移，再用 2 個月產出完整的 unit 與 e2e 測試。
 - 把團隊日常流程做成 30 多個 Claude Code skill：舊頁面遷移到 design system（DDD + SignalStore）、新舊系統的行為／規格／畫面比對、以舊版 validator 與 payload 為準驗證 unit test，以及用 Stryker mutation testing 刪除低價值測試。
-- 自動化 Jira／Git 全流程（開工、依團隊格式 commit 與開 MR、cherry-pick 到 release branch、翻譯 key、結案、每週 release），並包成 Electron 桌面 App。
+- 自動化 Jira／Git 全流程（開工、依團隊格式 commit 與開 MR、cherry-pick 到 release branch、翻譯 key、結案、每週 release）。
 - 開發 Chrome DevTools 擴充功能：比對新舊 UI XHR／fetch payload 的 API diff 工具，以及 Base64 payload 解碼器。
 - 籌備中：從 PM 的文字規格自動產生 UI wireframe，一路到開發與產品上線的一條龍全 AI 自動化流程。
 
@@ -67,7 +67,7 @@ limcheyyong68777@gmail.com · +886 903 339 475 · 台灣 · 持有台灣永久�
 
 - 主導 PowerBuilder 轉 Angular 的前端開發；建立 Angular Material 共用元件，並開發後端交易與報表。
 
-**基金申報平台 — JSP 轉 Angular** · Angular 10/11、Spring Boot、MyBatis、AG Grid
+**基金申報平台 — JSP 轉 Angular** · Angular 10/11、Spring Boot、MyBatis
 
 - 將 JSP 遷移到 Angular；為既有 Web API 設計 OpenAPI 授權機制，讓廠商能自動化串接。
 

@@ -18,7 +18,7 @@ Mar 2023 – Present · Promoted to Senior after year 1 · Angular, NX monorepo,
 
 - Designed a Claude Code migration flow that migrated features in 3 months, then produced the full unit and e2e test suite in 2 months.
 - Encoded the team's daily workflow as 30+ Claude Code skills: legacy-to-design-system page migration (DDD + SignalStore), legacy-vs-new behaviour, spec and visual diffing, unit tests verified against legacy validators and payloads, and Stryker mutation testing to prune low-value tests.
-- Automated the Jira/Git process end to end (start ticket, commit/MR in team format, cherry-pick to release branches, translation keys, close-out, weekly release) and wrapped it in an Electron desktop app.
+- Automated the Jira/Git process end to end (start ticket, commit/MR in team format, cherry-pick to release branches, translation keys, close-out, weekly release).
 - Built Chrome DevTools extensions: an API diff that compares XHR/fetch payloads between the legacy and new UI, and a Base64 payload decoder.
 - In progress: an end-to-end AI pipeline that takes a PM's written spec, generates the UI wireframe, and carries it through implementation to production release.
 
@@ -67,7 +67,7 @@ Apr 2021 – Mar 2023 · Project-based software company · Financial clients
 
 - Led front end of the PowerBuilder-to-Angular migration; built the Angular Material shared components, back-end transactions and reports.
 
-**Fund filing platform — JSP to Angular** · Angular 10/11, Spring Boot, MyBatis, AG Grid
+**Fund filing platform — JSP to Angular** · Angular 10/11, Spring Boot, MyBatis
 
 - Migrated JSP to Angular; designed OpenAPI authorization on existing Web APIs so vendors can integrate automatically.
 
