@@ -49,7 +49,7 @@ Mar 2023 – Present · Promoted to Senior after year 1 · Angular, NX monorepo,
 - Fixed 93 QA bugs and supported 158 issues on another product in 2026 alongside roadmap work.
 - Built a WebGL network topology with Pixi.js (with tree-layout generation) shared by two products; upgraded an app from Angular 12 to 15.
 
-### Web Development Engineer — Duoqi Digital Creative Co., Ltd.
+### Web Development Engineer — Duotify Inc.
 
 Apr 2021 – Mar 2023 · Project-based software company · Financial clients
 
@@ -69,7 +69,7 @@ Apr 2021 – Mar 2023 · Project-based software company · Financial clients
 
 - Migrated JSP to Angular; designed OpenAPI authorization on existing Web APIs so vendors can integrate automatically.
 
-### Full-Stack Software Engineer (Web) — Yuanma Digital Technology Co., Ltd.
+### Full-Stack Software Engineer (Web) — Source Code Digital Technology Co., Ltd.
 
 Mar 2020 – Mar 2021 · Project-based software company · Financial and government clients
 
