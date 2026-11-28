@@ -71,7 +71,9 @@
   .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
   h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.04; letter-spacing: -.035em; margin: 0; font-weight: 800; }
   h1 .alt { display: block; font-size: .42em; font-weight: 500; color: var(--faint); letter-spacing: -.01em; margin-top: 10px; }
-  .summary { color: var(--soft); font-size: 17px; margin: 22px 0 26px; max-width: 58ch; }
+  .summary { color: var(--soft); font-size: 17px; margin: 0 0 12px; max-width: 58ch; }
+  h1 + .summary { margin-top: 22px; }
+  .summary + .contacts { margin-top: 26px; }
   .contacts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
   .contacts li { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft);
                  background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
@@ -215,7 +217,7 @@
     }
     // first section is the summary → goes to the hero
     const sum = out.sections.shift();
-    out.summary = sum ? sum.nodes.map(n => n.innerHTML).join(' ') : '';
+    out.summary = sum ? sum.nodes.map(n => n.innerHTML) : [];
     return out;
   }
 
@@ -363,7 +365,7 @@
           <div class="reveal">
             <p class="eyebrow">${esc(cv.title)}</p>
             <h1>${isZh ? `${esc(first)}<span class="alt">${esc(rest.join(' '))}</span>` : `${esc(cv.name.replace(/\s*\(.*\)/, ''))}<span class="alt">${esc((cv.name.match(/\((.*)\)/) || [])[1] || '')}</span>`}</h1>
-            <p class="summary">${cv.summary}</p>
+            ${cv.summary.map(h => `<p class="summary">${h}</p>`).join('')}
             <ul class="contacts">${contactHTML(cv.contact)}</ul>
           </div>
           <div class="globe" id="globe"></div>

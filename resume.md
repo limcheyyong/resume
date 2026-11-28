@@ -6,7 +6,9 @@ limcheyyong68777@gmail.com · +886 903 339 475 · Taiwan · Taiwan Permanent Res
 
 ## Professional Summary
 
-Senior Frontend Engineer with 5+ years of experience building enterprise applications across financial, government and industrial domains, specialising in Angular, Nx and scalable frontend architecture. Experienced in AI-assisted software modernisation: built a Claude Code-powered workflow that migrated legacy features in 3 months and generated the full unit and e2e test suite in 2 more. Strong background in monorepo architecture, design systems, CI/CD automation and cross-team technical standards.
+Senior Frontend Engineer with 5+ years of experience building enterprise applications across financial, government, and industrial domains. Specialising in Angular, Nx, and scalable frontend architecture.
+
+Experienced in AI-assisted software migration, having developed a Claude Code-powered workflow to accelerate legacy system modernisation, automate development processes, and improve testing coverage. Strong background in monorepo architecture, design systems, CI/CD automation, and cross-team technical collaboration.
 
 ## Technical Skills
 
