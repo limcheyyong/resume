@@ -1,8 +1,8 @@
-# Resume (English) – Draft 1
+# Lim Chey Yong (林則勇)
 
-**Lim Chey Yong (林則勇)** — Senior Frontend Engineer
+**Senior Frontend Engineer**
 
-limcheyyong68777@gmail.com · +886 903 339 475 · Taiwan
+limcheyyong68777@gmail.com · +886 903 339 475 · Taiwan · Taiwan permanent resident (no work permit required)
 
 ## Professional Summary
 
@@ -82,6 +82,10 @@ Mar 2020 – Mar 2021 · Project-based software company · Financial and governm
 
 - Capstone (Honorable Mention): improving elderly care quality with wearable devices (Android / App Inventor).
 - Public Relations Officer, Malaysian Students' Association.
+
+## Certifications
+
+- Microsoft AZ-400: Designing and Implementing Microsoft DevOps Solutions
 
 ## Skills
 
