@@ -12,7 +12,7 @@
   :root {
     --bg: #f6f8fb; --paper: #ffffff; --ink: #0f172a; --soft: #475569; --faint: #64748b;
     --line: #e2e8f0; --primary: #1e3a5f; --accent: #2563eb; --accent-soft: #e8efff;
-    --g0: #2563eb; --g1: #0d9488; --g2: #c2410c; --g3: #7c3aed; --g4: #be185d;
+    --g0: #2563eb; --g1: #0d9488; --g2: #c2410c; --g3: #7c3aed; --g4: #be185d; --g5: #a16207; --g6: #475569;
     --wire: rgba(30, 58, 95, .14);
     --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
     --sans: 'Inter', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
@@ -23,7 +23,7 @@
     :root:not([data-theme="light"]) {
       --bg: #0b1220; --paper: #111a2b; --ink: #e8eef6; --soft: #a8b5c6; --faint: #8593a6;
       --line: #22304a; --primary: #9cc3f5; --accent: #6ea8ff; --accent-soft: #16264a;
-      --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6;
+      --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6; --g5: #facc15; --g6: #94a3b8;
       --wire: rgba(156, 195, 245, .16);
       --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
       color-scheme: dark;
@@ -32,7 +32,7 @@
   :root[data-theme="dark"] {
     --bg: #0b1220; --paper: #111a2b; --ink: #e8eef6; --soft: #a8b5c6; --faint: #8593a6;
     --line: #22304a; --primary: #9cc3f5; --accent: #6ea8ff; --accent-soft: #16264a;
-    --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6;
+    --g0: #6ea8ff; --g1: #2dd4bf; --g2: #fb923c; --g3: #a78bfa; --g4: #f472b6; --g5: #facc15; --g6: #94a3b8;
     --wire: rgba(156, 195, 245, .16);
     --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     color-scheme: dark;
@@ -120,7 +120,8 @@
   .s-body p.sub { color: var(--ink); }
   .plain h3, .plain p:first-child { color: var(--ink); }
 
-  .skills { display: grid; gap: 22px; }
+  .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+  @media (max-width: 640px) { .skills { grid-template-columns: minmax(0, 1fr); } }
   .skills h3 { font-size: 13px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { font-size: 13.5px; color: var(--soft); background: var(--paper); border: 1px solid var(--line);
@@ -243,7 +244,7 @@
     let body = '';
     if (groups) {
       body = `<div class="skills">${groups.map((g, gi) => `
-        <div><h3><span class="dot" style="background:var(--g${gi % 5})"></span>${esc(g.area)}</h3>
+        <div><h3><span class="dot" style="background:var(--g${gi % 7})"></span>${esc(g.area)}</h3>
         <div class="chips">${g.items.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>`;
     } else if (sec.nodes.some(n => n.tagName === 'H3')) {
       // experience: group each h3 with following nodes into a timeline item
@@ -291,14 +292,14 @@
       .attr('role', 'img').attr('aria-label', groups.map(g => g.area + ': ' + g.items.join(', ')).join('; '));
     const ringSel = svg.append('g').selectAll('path').data(rings).join('path').attr('class', 'wire');
     const nodeSel = svg.append('g').selectAll('g').data(nodes).join('g');
-    nodeSel.append('circle').attr('r', 4).style('fill', d => `var(--g${d.g % 5})`);
+    nodeSel.append('circle').attr('r', 4).style('fill', d => `var(--g${d.g % 7})`);
     nodeSel.append('text').attr('x', 8).attr('dy', '.35em').style('fill', 'var(--ink)').text(d => d.t);
 
     const legend = wrap.append('ul').attr('class', 'legend');
     let focus = -1;
     legend.selectAll('li').data(groups).join('li').append('button')
       .attr('aria-pressed', 'false')
-      .html((d, i) => `<span class="dot" style="background:var(--g${i % 5})"></span>${esc(d.area)}`)
+      .html((d, i) => `<span class="dot" style="background:var(--g${i % 7})"></span>${esc(d.area)}`)
       .on('click', function (e, d) {
         const i = groups.indexOf(d); focus = focus === i ? -1 : i;
         legend.selectAll('button').attr('aria-pressed', (_, j) => j === focus);

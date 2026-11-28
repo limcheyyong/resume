@@ -2,80 +2,82 @@
 
 **Senior Frontend Engineer**
 
-limcheyyong68777@gmail.com · +886 903 339 475 · Taiwan · Taiwan permanent resident (no work permit required)
+limcheyyong68777@gmail.com · +886 903 339 475 · Taiwan · Taiwan Permanent Resident
 
 ## Professional Summary
 
-Senior front-end engineer (Angular, NX, NgRx) with 5+ years in financial, government and industrial software, specialising in AI-driven delivery: built a Claude Code migration flow that moved features in 3 months and completed all unit and e2e tests in 2 more. Also builds the foundation around it: monorepos, shared CI, design systems, and cross-team alignment on RESTful APIs and a unified UI.
+Senior Frontend Engineer with 5+ years of experience building enterprise applications across financial, government and industrial domains, specialising in Angular, Nx and scalable frontend architecture. Experienced in AI-assisted software modernisation: built a Claude Code-powered workflow that migrated legacy features in 3 months and generated the full unit and e2e test suite in 2 more. Strong background in monorepo architecture, design systems, CI/CD automation and cross-team technical standards.
+
+## Technical Skills
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | Angular, TypeScript, RxJS, NgRx (Store, SignalStore), Angular Material, Tailwind |
+| Architecture | Nx monorepo, DDD, design systems, RESTful API, OpenAPI |
+| AI Engineering | Claude Code, AI-assisted development, agentic workflows |
+| Testing | Vitest, Playwright, mutation testing |
+| DevOps | GitLab CI/CD, Git, Azure DevOps, Black Duck SCA, Phrase |
+| Backend | Spring Boot, Spring MVC, MyBatis, MySQL, DB2 |
+| Visualisation | Pixi.js, WebGL |
 
 ## Work Experience
 
 ### Senior Frontend Engineer — Moxa Inc.
 
-Mar 2023 – Present · Promoted to Senior after year 1 · Angular, NX monorepo, NgRx Store / SignalStore
+Mar 2023 – Present · Promoted to Senior after year 1 · Angular, Nx monorepo, NgRx Store / SignalStore
 
-**AI-driven development workflow (Claude Code)**
+**AI Engineering & Automation**
 
-- Designed a Claude Code migration flow that migrated features in 3 months, then produced the full unit and e2e test suite in 2 months.
-- Encoded the team's daily workflow as 30+ Claude Code skills: legacy-to-design-system page migration (DDD + SignalStore), legacy-vs-new behaviour, spec and visual diffing, unit tests verified against legacy validators and payloads, and Stryker mutation testing to prune low-value tests.
-- Automated the Jira/Git process end to end (start ticket, commit/MR in team format, cherry-pick to release branches, translation keys, close-out, weekly release).
+- Designed a Claude Code-powered migration workflow that migrated features from the legacy UI in 3 months, then generated the full unit and e2e test suite in 2 more.
+- Engineered 30+ reusable Claude Code skills that standardise and automate the team's workflow, including legacy-to-design-system migration (DDD + SignalStore), behavioural regression analysis between the legacy and new UI, spec and visual diffing, and test generation.
+- Automated the Jira/Git process end to end: starting tickets, commit/MR in team format, cherry-picks to release branches, translation keys, close-out and weekly release.
 - Built Chrome DevTools extensions: an API diff that compares XHR/fetch payloads between the legacy and new UI, and a Base64 payload decoder.
 - In progress: an end-to-end AI pipeline that takes a PM's written spec, generates the UI wireframe, and carries it through implementation to production release.
 
-**Design system**
+**Frontend Architecture & Design System**
 
-- Built a 130-page system on the company's Angular design system single-handedly, and helped 3 other projects migrate onto it.
-- Migrated three products from a legacy Angular UI to the design system with full unit and e2e coverage; on another product delivered 12 features, 9 UI refactors and 93 bug fixes in one quarter.
+- Independently built a 130-page application on the company's Angular design system, and helped 3 other projects adopt it.
+- Migrated 3 products from a legacy Angular UI to the design system with full test coverage; on another product delivered 12 features, 9 UI refactors and 93 bug fixes in one quarter.
+- Consolidated 3 repositories into one Nx monorepo, upgrading Angular along the way (including an app from 12 to 15), and fixed a long-standing Nx affected-build problem.
+
+**CI/CD & Developer Productivity**
+
+- Replaced manual builds emailed to the back end with an end-to-end automated build and delivery pipeline; introduced Nx and a standardised workflow, later sharing one CI across 3 design-system monorepos.
+- In the Infra working group, unified branching on trunk-based development, centralised GitLab CI YAML across repos, and built an Nx plugin to standardise monorepo management.
+- Automated Phrase translation pull/push in CI, removing hours of manual screenshotting; owned monorepo maintenance and Black Duck SCA remediation.
+
+**Quality Engineering**
+
+- Built the test suites for 3 products: ~11,000 Vitest unit tests reaching 95% statement and 92% branch coverage, plus Playwright e2e suites.
+- Verified unit tests against the legacy validators and payloads, and used Stryker mutation testing to remove low-value tests.
+
+**Technical Leadership & Cross-team Collaboration**
+
+- Drove cross-team adoption of RESTful API standards despite initial back-end resistance; introduced API contract review and payload validation, documented every service/status API, and became the reviewer for all API-doc changes.
+- Decoupled front ends from back-end internals and led their migration to a v2 OpenAPI spec.
+- Won back-end buy-in to consolidate multiple UI systems into one: presented the legacy UI's age and security risk, set up a UI working group, and let development speed and completeness decide.
 - Mentored a new engineer through code review on Angular patterns and design-system architecture.
-- Won back-end buy-in to replace multiple UI systems with one: presented the age and security risk of the legacy UI, set up a UI working group, and let development speed and completeness decide.
 
-**Monorepo, CI and delivery pipeline**
+**Product Delivery**
 
-- Replaced manual builds emailed to the back end with an end-to-end automated build and delivery flow.
-- Introduced an NX monorepo and standardised workflow; later shared one CI across 3 design-system monorepos while also delivering front end for 2 other department projects.
-- Consolidated three repositories into one NX monorepo and upgraded Angular along the way; fixed a long-standing NX affected-build problem.
-- In the Infra working group: unified branching on trunk-based development, centralised GitLab CI YAML across repos, and built an NX plugin to standardise monorepo management.
-- Automated translation (Phrase) pull/push in CI, removing hours of manual screenshotting; owned monorepo maintenance and Black Duck SCA remediation.
-- Built ~11,000 unit tests (Vitest) across three products, reaching 95% statement and 92% branch coverage, plus Playwright e2e suites.
-
-**RESTful API adoption across teams**
-
-- Drove RESTful API development between front end and back end despite back-end resistance; sustained communication got the standard adopted.
-- Introduced API contract review and payload validation; documented every service/status API and became the reviewer for all API-doc changes.
-- Decoupled front ends from back-end internals, then led their migration to a v2 OpenAPI spec.
-
-**Product delivery**
-
-- Delivered front end for the router platform roadmap every quarter (102 tickets in 2026) plus customer variants for global industrial clients; shipped 17 of 21 projects in 2025.
-- Fixed 93 QA bugs and supported 158 issues on another product in 2026 alongside roadmap work.
-- Built a network topology tool with Pixi.js (WebGL) and automatic tree layout, letting company products quickly visualise how network devices are connected; adopted by two products.
-- Upgraded an app from Angular 12 to 15.
+- Delivered the router platform's frontend roadmap every quarter (102 tickets in 2026) plus customer variants for global industrial clients; contributed to 21 projects in 2025 and delivered 17.
+- Resolved 93 QA defects and supported 158 issues on another product in 2026 alongside roadmap work, and delivered the front end for 2 other department projects.
+- Built a network topology tool with Pixi.js (WebGL) and automatic tree layout, letting company products quickly visualise how network devices are connected; adopted by 2 products.
 
 ### Web Development Engineer — Duotify Inc.
 
 Apr 2021 – Mar 2023 · Project-based software company · Financial clients
 
-**Bank sales platform — front-end refactor** · Angular
-
-- Cut build and load time of a ~500-transaction app with lazy loading and dynamic imports; removed ModuleConcatenationPlugin and redundant module coupling.
-
-**Securities platform — JSP to Angular** · Angular 15, NX, Tailwind, Angular Material
-
-- Replaced JSP with standalone components in an NX monorepo serving two systems; built the shared component library to the client's design guideline.
-
-**Clearing system — PowerBuilder to Angular** · Angular 14, Spring Boot, MyBatis, i-net Clear Reports
-
-- Led front end of the PowerBuilder-to-Angular migration; built the Angular Material shared components, back-end transactions and reports.
-
-**Fund filing platform — JSP to Angular** · Angular 10/11, Spring Boot, MyBatis
-
-- Migrated JSP to Angular; designed OpenAPI authorization on existing Web APIs so vendors can integrate automatically.
+- Modernised banking, securities, clearing and fund-filing systems from JSP and PowerBuilder to Angular (10–15), using Nx monorepos, standalone components and shared component libraries built to client design guidelines; led the front end of the PowerBuilder-to-Angular clearing-system migration.
+- Built back-end transactions and reports with Spring Boot, MyBatis and i-net Clear Reports.
+- Designed OpenAPI authorization for existing Web APIs so vendors could integrate automatically.
+- Cut build and load time of a ~500-transaction bank sales app with lazy loading and dynamic imports, removing redundant module coupling.
 
 ### Full-Stack Software Engineer (Web) — Source Code Digital Technology Co., Ltd.
 
 Mar 2020 – Mar 2021 · Project-based software company · Financial and government clients
 
-- Migrated JSP and paper-based internal systems (HR attendance, training) to Angular 9, Spring MVC, MyBatis, i-net Clear Reports.
+- Migrated JSP and paper-based internal systems (HR attendance, training) to Angular 9, Spring MVC, MyBatis and i-net Clear Reports.
 - Built a public reporting and adoption website for a city government (Angular, Spring MVC, MyBatis).
 
 ## Education
@@ -88,13 +90,3 @@ Mar 2020 – Mar 2021 · Project-based software company · Financial and governm
 ## Certifications
 
 - Microsoft AZ-400: Designing and Implementing Microsoft DevOps Solutions
-
-## Skills
-
-| Area | Technologies |
-| --- | --- |
-| Front end | Angular, TypeScript, RxJS, NgRx (Store, SignalStore), NX, Angular Material, Tailwind, Pixi.js, Flutter |
-| Back end | Spring Boot, Spring MVC, MyBatis, MySQL, DB2 |
-| Tools | Git, GitLab CI, Playwright, Vitest, OpenAPI, Phrase, Black Duck, i-net Clear Reports, PowerBuilder (legacy migration) |
-| Project management | Jira, Confluence, Azure DevOps |
-| Engineering practices | Monorepo, CI, design systems, DDD, unit, e2e and mutation testing, RESTful API design, AI-assisted development |
